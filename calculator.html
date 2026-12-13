@@ -1,40 +1,118 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-<title>calculator</title>
-<link rel="stylesheet"href="calculator.css">    
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#151719">
+  <title>NovaCalc | Professional Calculator</title>
+  <link rel="stylesheet" href="calculator.css">
 </head>
 <body>
+  <main class="app">
+    <header class="topbar">
+      <a class="brand" href="#">
+        <span class="brand-icon">N</span>
+        <span>NOVACALC<small>PRECISION CALCULATOR</small></span>
+      </a>
+      <div class="top-actions">
+        <span class="live-status"><i></i> READY</span>
+        <button class="theme-btn" id="themeToggle" aria-label="Toggle theme">☼</button>
+      </div>
+    </header>
 
-    <div class="calc">
-        <input id="display" type="text" readonly>
-        <div class="btns">
-            <button class="ac" onclick="clearAll()">AC</button>
-            <button type="button" onclick="Press('%')">%</button>
-            <button type="button" onclick="Press('/')">/</button>
-            <button type="button" onclick="Press('*')">*</button>
+    <section class="workspace">
+      <section class="calculator">
+        <div class="calc-heading">
+          <div>
+            <span class="eyebrow">CALCULATOR</span>
+            <h1>Standard <span>+</span> Scientific</h1>
+          </div>
+          <div class="angle-switch">
+            <button id="degButton" class="active">DEG</button>
+            <button id="radButton">RAD</button>
+          </div>
+        </div>
 
-            <button type="button" onclick="Press('7')">7</button>
-            <button type="button" onclick="Press('8')">8</button>
-            <button type="button" onclick="Press('9')">9</button>
-            <button type="button" onclick="Press('-')">-</button>
+        <div class="display">
+          <div class="display-meta">
+            <span>EXPRESSION</span>
+            <span id="displayStatus">READY</span>
+          </div>
+          <div id="display" class="expression" aria-live="polite">0</div>
+          <div id="preview" class="preview"> </div>
+        </div>
 
-            <button type="button" onclick="Press('4')">4</button>
-            <button type="button" onclick="Press('5')">5</button>
-            <button type="button" onclick="Press('6')">6</button>
-            <button type="button" onclick="Press('+')">+</button>
+        <div class="keypad" id="keypad">
+          <button class="key function" data-value="sin(">sin</button>
+          <button class="key function" data-value="cos(">cos</button>
+          <button class="key function" data-value="tan(">tan</button>
+          <button class="key function" data-value="sqrt(">√</button>
+          <button class="key function" data-value="^">xʸ</button>
 
-            <button type="button" onclick="Press('1')">1</button>
-            <button type="button" onclick="Press('2')">2</button>
-            <button type="button" onclick="Press('3')">3</button>
-            <button type="button" onclick="Press('.')">.</button>
-            <button type="button" class="zero" onclick="Press('0')">0</button>
-            <button type="button" class="eq" onclick="Press('=')">=</button>
-             <button type="button" onclick="backspace('')">del</button>
-            </div>
-            </div>
-            <script src="calculator.js"></script>
+          <button class="key function" data-value="log(">log</button>
+          <button class="key function" data-value="ln(">ln</button>
+          <button class="key function" data-value="(">(</button>
+          <button class="key function" data-value=")">)</button>
+          <button class="key function" data-value="!">x!</button>
+
+          <button class="key utility" data-action="clear">AC</button>
+          <button class="key utility" data-action="backspace">⌫</button>
+          <button class="key function" data-value="%">%</button>
+          <button class="key function" data-value="pi">π</button>
+          <button class="key operator" data-value="÷">÷</button>
+
+          <button class="key number" data-value="7">7</button>
+          <button class="key number" data-value="8">8</button>
+          <button class="key number" data-value="9">9</button>
+          <button class="key function" data-value="e">e</button>
+          <button class="key operator" data-value="×">×</button>
+
+          <button class="key number" data-value="4">4</button>
+          <button class="key number" data-value="5">5</button>
+          <button class="key number" data-value="6">6</button>
+          <button class="key function" data-value="^2">x²</button>
+          <button class="key operator" data-value="−">−</button>
+
+          <button class="key number" data-value="1">1</button>
+          <button class="key number" data-value="2">2</button>
+          <button class="key number" data-value="3">3</button>
+          <button class="key function" data-action="sign">±</button>
+          <button class="key operator" data-value="+">+</button>
+
+          <button class="key number zero" data-value="0">0</button>
+          <button class="key number" data-value=".">.</button>
+          <button class="key function" data-value="Ans">Ans</button>
+          <button class="key equals" data-action="equals">=</button>
+        </div>
+        <div class="keyboard-hint">KEYBOARD ENABLED <span>ENTER = RESULT</span></div>
+      </section>
+
+      <aside class="history-panel">
+        <div class="history-heading">
+          <div>
+            <span class="eyebrow">YOUR ACTIVITY</span>
+            <h2>History</h2>
+          </div>
+          <button id="clearHistory" class="clear-history">CLEAR</button>
+        </div>
+        <div class="history-count"><span id="historyCount">0</span> calculations saved</div>
+        <div id="historyList" class="history-list">
+          <div class="empty-history">
+            <span>↗</span>
+            <p>No calculations yet</p>
+            <small>Your results will appear here.</small>
+          </div>
+        </div>
+        <div class="history-footer">PRIVATE SESSION <span>● LOCAL STORAGE</span></div>
+      </aside>
+    </section>
+
+    <footer class="footer">
+      <span>NOVACALC <span class="footer-dot">•</span> BUILT FOR ACCURACY</span>
+      <span>PRO EDITION</span>
+    </footer>
+  </main>
+  <script src="calculator.js"></script>
 </body>
-
 </html>
